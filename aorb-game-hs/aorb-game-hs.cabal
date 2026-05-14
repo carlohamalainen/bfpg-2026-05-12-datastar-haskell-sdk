@@ -1,0 +1,45 @@
+cabal-version:      3.0
+name:               aorb-game-hs
+
+version:            0.1.0.0
+
+license:            MIT
+license-file:       LICENSE
+author:             Carlo Hamalainen
+maintainer:         carlo@carlo-hamalainen.net
+category:           Game
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+
+common warnings
+    ghc-options: -Wall
+
+executable aorb-game-hs
+    import:           warnings
+    main-is:          Main.hs
+    other-modules:    Javascript
+    build-depends:    base ^>=4.18.3.0
+                    , async
+                    , containers
+                    , datastar-hs
+                    , hashable
+                    , http-types
+                    , lucid2
+                    , random
+                    , stm
+                    , string-interpolate
+                    , text
+                    , time
+                    , unordered-containers
+                    , uuid
+                    , wai
+                    , warp
+    ghc-options: -threaded -Wall
+
+    hs-source-dirs:   app
+
+    default-language: GHC2021
+
+    default-extensions:
+      ImportQualifiedPost
+      OverloadedStrings

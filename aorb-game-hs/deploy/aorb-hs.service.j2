@@ -1,0 +1,13 @@
+[Unit]
+Description=aorb-game-hs (aorb.lol)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory={{ deploy_dir }}
+ExecStart={{ deploy_dir }}/{{ executable }} --port {{ app_port }} --admin-host {{ admin_host }}
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

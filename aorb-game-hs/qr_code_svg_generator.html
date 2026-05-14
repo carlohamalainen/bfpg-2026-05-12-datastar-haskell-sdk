@@ -1,0 +1,173 @@
+<style>
+.qr-tool { display: flex; flex-direction: column; gap: 1rem; padding: 1rem 0; }
+.qr-row { display: flex; align-items: center; gap: 12px; }
+.qr-row label { font-size: 14px; color: var(--color-text-secondary); min-width: 110px; }
+.qr-preview { display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: var(--color-background-secondary); border-radius: var(--border-radius-lg); min-height: 280px; }
+.qr-preview svg { width: 280px; height: 280px; display: block; }
+.qr-status { font-size: 13px; color: var(--color-text-secondary); min-height: 18px; text-align: center; }
+.qr-actions { display: flex; gap: 8px; }
+.qr-actions button { flex: 1; }
+</style>
+
+<h2 class="sr-only">QR code generator with adjustable error correction and SVG download</h2>
+
+<div class="qr-tool">
+  <div class="qr-row">
+    <label for="qr-text">URL or text</label>
+    <input type="text" id="qr-text" value="https://example.com/game" style="flex: 1;" />
+  </div>
+  <div class="qr-row">
+    <label for="qr-ecc">Error correction</label>
+    <select id="qr-ecc" style="flex: 1;">
+      <option value="L">L — 7% (smallest code)</option>
+      <option value="M">M — 15% (balanced)</option>
+      <option value="Q" selected>Q — 25% (good for projector)</option>
+      <option value="H">H — 30% (most robust)</option>
+    </select>
+  </div>
+  <div class="qr-row">
+    <label for="qr-margin">Quiet zone</label>
+    <input type="range" id="qr-margin" min="0" max="8" value="4" step="1" style="flex: 1;" />
+    <span id="qr-margin-out" style="font-size: 14px; min-width: 16px; text-align: right;">4</span>
+  </div>
+
+  <div class="qr-preview" id="qr-preview"></div>
+  <div class="qr-status" id="qr-status"></div>
+
+  <div class="qr-actions">
+    <button id="qr-download">Download SVG</button>
+    <button id="qr-download-png">Download PNG</button>
+    <button id="qr-copy">Copy SVG markup</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function() {
+  const textInput = document.getElementById('qr-text');
+  const eccSelect = document.getElementById('qr-ecc');
+  const marginInput = document.getElementById('qr-margin');
+  const marginOut = document.getElementById('qr-margin-out');
+  const preview = document.getElementById('qr-preview');
+  const status = document.getElementById('qr-status');
+  const dlBtn = document.getElementById('qr-download');
+  const dlPngBtn = document.getElementById('qr-download-png');
+  const copyBtn = document.getElementById('qr-copy');
+
+  let currentSvg = '';
+
+  function buildSvg(text, ecc, margin) {
+    if (!text) return { empty: true };
+    try {
+      const qr = qrcode(0, ecc);
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const size = count + margin * 2;
+
+      let path = '';
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            path += 'M' + (c + margin) + ',' + (r + margin) + 'h1v1h-1z';
+          }
+        }
+      }
+
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges">' +
+        '<rect width="' + size + '" height="' + size + '" fill="#ffffff"/>' +
+        '<path d="' + path + '" fill="#000000"/>' +
+        '</svg>';
+      return { svg: svg, count: count };
+    } catch (err) {
+      return { error: err.message || 'Could not generate QR' };
+    }
+  }
+
+  function update() {
+    const text = textInput.value.trim();
+    const ecc = eccSelect.value;
+    const margin = parseInt(marginInput.value, 10);
+    marginOut.textContent = margin;
+
+    if (!text) {
+      preview.innerHTML = '<div style="color: var(--color-text-tertiary); font-size: 13px;">Enter a URL or text above</div>';
+      currentSvg = '';
+      status.textContent = '';
+      return;
+    }
+
+    const result = buildSvg(text, ecc, margin);
+    if (result.error) {
+      preview.innerHTML = '<div style="color: var(--color-text-danger); font-size: 13px; padding: 1rem; text-align: center;">' + result.error + '</div>';
+      currentSvg = '';
+      status.textContent = 'Try shorter text or a lower error correction level';
+      return;
+    }
+    preview.innerHTML = result.svg;
+    currentSvg = result.svg;
+    status.textContent = result.count + '×' + result.count + ' modules · ' + text.length + ' characters encoded';
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 100);
+  }
+
+  dlBtn.addEventListener('click', function() {
+    if (!currentSvg) return;
+    downloadBlob(new Blob([currentSvg], { type: 'image/svg+xml' }), 'qrcode.svg');
+    status.textContent = 'Downloaded qrcode.svg';
+  });
+
+  dlPngBtn.addEventListener('click', async function() {
+    if (!currentSvg) return;
+    try {
+      const blob = new Blob([currentSvg], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      await new Promise(function(res, rej) {
+        img.onload = res;
+        img.onerror = function() { rej(new Error('image load failed')); };
+        img.src = url;
+      });
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingEnabled = false;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, 1024, 1024);
+      ctx.drawImage(img, 0, 0, 1024, 1024);
+      URL.revokeObjectURL(url);
+      const pngBlob = await new Promise(function(r) { canvas.toBlob(r, 'image/png'); });
+      downloadBlob(pngBlob, 'qrcode.png');
+      status.textContent = 'Downloaded qrcode.png (1024×1024)';
+    } catch (err) {
+      status.textContent = 'PNG export failed — SVG download still works';
+    }
+  });
+
+  copyBtn.addEventListener('click', async function() {
+    if (!currentSvg) return;
+    try {
+      await navigator.clipboard.writeText(currentSvg);
+      status.textContent = 'SVG markup copied to clipboard';
+    } catch (err) {
+      status.textContent = 'Copy blocked — use Download SVG instead';
+    }
+  });
+
+  textInput.addEventListener('input', update);
+  eccSelect.addEventListener('change', update);
+  marginInput.addEventListener('input', update);
+
+  update();
+})();
+</script>
