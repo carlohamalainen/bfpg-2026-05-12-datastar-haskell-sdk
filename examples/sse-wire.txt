@@ -1,0 +1,7 @@
+event: datastar-patch-elements
+data: elements <div id="hal">Just a moment...</div>
+
+event: datastar-patch-elements
+data: elements <div id="hal">
+data: elements     I’m sorry, Dave. I’m afraid I can’t do that.
+data: elements </div>

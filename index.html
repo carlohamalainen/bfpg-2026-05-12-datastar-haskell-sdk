@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<title>Datastar</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css" id="highlight-theme">
+
+<style>
+  /* Override to a light highlight theme */
+  .hljs { background: #fafafa !important; color: #383a42 !important; }
+  .hljs-keyword, .hljs-selector-tag, .hljs-built_in { color: #a626a4; }
+  .hljs-string, .hljs-attr { color: #50a14f; }
+  .hljs-tag { color: #383a42; }
+  .hljs-name { color: #e45649; }
+  .hljs-attribute { color: #986801; }
+  .hljs-comment { color: #a0a1a7; font-style: italic; }
+  .hljs-number { color: #986801; }
+  .hljs-function .hljs-title, .hljs-title.function_ { color: #4078f2; }
+  .hljs-type, .hljs-title.class_ { color: #c18401; }
+  .reveal pre code { font-size: 0.55em; line-height: 1.3; }
+</style>
+
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section>
+  <img src="IMG_5537.jpeg" class="r-stretch">
+</section>
+
+<section>
+  <h1>Datastar</h1>
+  <p><em>The Hypermedia Framework</em></p>
+  <p>Carlo Hämäläinen</p>
+  <p><small>BFPG — May 2026</small></p>
+</section>
+
+<!-- Simple made easy -->
+
+<section>
+  <a href="https://www.youtube.com/watch?v=SxdOUGdseq4" target="_blank" rel="noopener" class="r-stretch">
+    <img src="https://img.youtube.com/vi/SxdOUGdseq4/maxresdefault.jpg"
+         alt="YouTube video thumbnail"
+         >
+  </a>
+  <p><small><a href="https://www.youtube.com/watch?v=SxdOUGdseq4" target="_blank" rel="noopener">youtube.com/watch?v=SxdOUGdseq4</a></small></p>
+</section>
+
+<!-- From Tomorrow Back To Yesterday -->
+
+<section>
+  <a href="https://www.youtube.com/watch?v=8W6Lr1hRgXo" target="_blank" rel="noopener" class="r-stretch">
+    <img src="https://img.youtube.com/vi/8W6Lr1hRgXo/maxresdefault.jpg"
+         alt="YouTube video thumbnail"
+         >
+  </a>
+  <p><small><a href="https://www.youtube.com/watch?v=8W6Lr1hRgXo" target="_blank" rel="noopener">youtube.com/watch?v=8W6Lr1hRgXo</a></small></p>
+</section>
+
+<section>
+
+  <p>Typical web app in 2026</p>
+
+  <img src="frontend_backend_duplicated_state.svg" class="r-stretch">
+
+  <p>UI = f(state) </p>
+</section>
+
+<section>
+
+  <p>How did we get here?</p>
+
+  <ul>
+    <li> The DOM and network are slow</li>
+    <li> JavaScript is fast!</li>
+    <li> Let's just communicate data via json </li>
+    <li> Let the client use templates/layouts </li>
+    <li> Duplicate the business logic!</li>
+  </ul>
+
+</section>
+
+<section>
+  <img src="java-applet.gif" class="r-stretch">
+
+  <p> Java Applet: page loads in 10-30s 😭 </p>
+</section>
+
+<section>
+
+  <img src="optimistic_update_reconciliation.svg"  class="r-stretch" >
+
+</section>
+
+<section>
+  <blockquote style="border:none; box-shadow:none; ">
+    Give someone state and they'll have a bug one day, but teach them how to
+    represent state in two separate locations that have to be kept in sync and
+    they'll have bugs for a lifetime.
+  </blockquote>
+  <p style="margin-top:1em;"><small>— @rygorous</small></p>
+</section>
+
+<section>
+  <p> JavaScript please stop </p>
+  <img src="JS_Comparison_Table.png" class="r-stretch">
+</section>
+
+<section>
+  <img src="cover_hypermedia-systems_360px_1747299317.jpg" class="r-stretch">
+
+  <p> <a href="https://hypermedia.systems">https://hypermedia.systems/</a></p>
+</section>
+
+<section>
+
+  <p>Let's try something different?</p>
+
+  <ul>
+    <li> The DOM and network are fast</li>
+    <li> Communicate <i>hypermedia</i> via text </li>
+    <li> Let the client be declarative/simpler </li>
+    <li> Keep business logic/state on the backend!</li>
+  </ul>
+
+</section>
+
+<section>
+  <p>Let's try something different?</p>
+
+  <ul>
+    <li> Server Sent Events (SSE) <code>text/event-stream</code> </li>
+    <li> Brotli compression on streams </code> </li>
+    <li> HTML Morph (Ideomorph) </code> </li>
+    <li> Data binding / signals </code> </li>
+  </ul>
+
+</section>
+
+<section>
+  <p><small><a href="https://data-star.dev" target="_blank" rel="noopener">https://data-star.dev</a></small></p>
+  <img src="Datastar.png" class="r-stretch">
+</section>
+
+<section>
+  <img src="datastar-hs__Haskell_bindings_for_Datastar.png"
+       alt="datastar-hs: Haskell bindings for Datastar"
+       class="r-stretch"
+       >
+</section>
+
+<section>
+  <h2>Hello, Datastar</h2>
+  <pre><code class="language-html" data-trim data-src="examples/hello.html" style="font-size: 0.68em;"></code></pre>
+
+<button data-on:click="alert('I’m sorry, Dave. I’m afraid I can’t do that.')">
+    Open the pod bay doors, HAL.
+</button>
+
+</section>
+
+<section>
+  <h2>Signals — client state</h2>
+  <pre><code class="language-html" data-trim data-src="examples/signals-counter.html" style="font-size: 0.8em;"></code></pre>
+
+  <div data-signals:count="0" style="margin-top: 1.5em; font-size: 1.2em;">
+    <button data-on:click="$count++" style="padding: 0.3em 0.8em; margin-right: 0.5em;">+</button>
+    <button data-on:click="$count--" style="padding: 0.3em 0.8em; margin-right: 0.5em;">-</button>
+    <p> The count is <span data-text="$count"></span> </p>
+
+    <!-- Display all signals -->
+    <pre data-json-signals></pre>
+
+  </div>
+
+</section>
+
+<section>
+  <pre><code class="language-html" data-trim data-src="examples/hello-get.html" style="font-size: 0.70em;"></code></pre>
+  <pre><code class="language-haskell" data-trim data-src="examples/endpoint.hs" style="font-size: 0.70em;"></code></pre>
+</section>
+
+<section>
+  <pre><code class="language-html" data-trim data-src="examples/hello-get.html" style="font-size: 0.70em;"></code></pre>
+  <pre><code class="language-haskell" data-trim data-src="examples/endpoint-sleep.hs" style="font-size: 0.70em;"></code></pre>
+</section>
+
+<section>
+  <pre><code class="language-html" data-trim data-src="examples/hello-get.html" style="font-size: 0.70em;"></code></pre>
+  <pre><code class="language-go" data-trim data-src="examples/endpoint-sleep.go" style="font-size: 0.65em;"></code></pre>
+</section>
+
+<section>
+  <pre><code class="language-html" data-trim data-src="examples/hello-get.html" style="font-size: 0.70em;"></code></pre>
+  <pre><code class="language-python" data-trim data-src="examples/endpoint-sleep.py" style="font-size: 0.65em;"></code></pre>
+</section>
+
+<section>
+  <h2>On the wire</h2>
+  <pre><code class="language-http" data-trim data-noescape style="font-size: 0.8em;">event: datastar-patch-elements
+data: elements &lt;div id="hal"&gt;Just a moment...&lt;/div&gt;</code></pre>
+  <pre class="fragment"><code class="language-http" data-trim data-noescape style="font-size: 0.8em;">event: datastar-patch-elements
+data: elements &lt;div id="hal"&gt;
+data: elements     I’m sorry, Dave. I’m afraid I can’t do that.
+data: elements &lt;/div&gt;</code></pre>
+</section>
+
+<section>
+  <h2>Anatomy of a Datastar app</h2>
+  <ul style="font-size: 0.85em;">
+    <li>Minimal HTML — often a single <code>&lt;div&gt;</code> we morph into.</li>
+    <li><code>@get</code> — open a long-lived SSE stream.</li>
+    <li><code>@post</code> — user actions: clicks, form submits, keydown.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Morph, don't replace</h2>
+  <ul style="font-size: 0.7em;">
+    <li>Server sends a whole <code>&lt;div&gt;</code>; the client diffs it against the live DOM (Idiomorph).</li>
+    <li>Only changed nodes are touched. Everything else stays put:
+      <ul>
+        <li>focus &amp; cursor position</li>
+        <li>scroll position</li>
+        <li>text selection</li>
+        <li>uncommitted form values</li>
+        <li><code>&lt;video&gt;</code> / <code>&lt;audio&gt;</code> playback state</li>
+      </ul>
+    </li>
+    <li>No surgical patches required — server thinks in whole fragments.</li>
+    <li>Without morph (e.g. <code>el.innerHTML = newHtml</code>), the browser tears down the old subtree and builds a new one — losing every bit of state above.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>htmx vs Datastar</h2>
+  <table style="font-size: 0.65em; margin: 0 auto; border-collapse: collapse;">
+    <thead>
+      <tr style="border-bottom: 2px solid #383a42;">
+        <th style="padding: 0.4em 0.8em; text-align: left; border-right: 1px solid #ddd;"></th>
+        <th style="padding: 0.4em 0.8em; text-align: left; border-right: 1px solid #ddd;">htmx</th>
+        <th style="padding: 0.4em 0.8em; text-align: left;">Datastar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;"><strong>SSE</strong></td>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;">extension (<code>htmx-ext-sse</code>)</td>
+        <td style="padding: 0.4em 0.8em;">core / default</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;"><strong>Reactivity</strong></td>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;">+ Alpine.js / _hyperscript</td>
+        <td style="padding: 0.4em 0.8em;">built-in signals</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;"><strong>DOM swap</strong></td>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;">replace (morph via ext)</td>
+        <td style="padding: 0.4em 0.8em;">morph by default</td>
+      </tr>
+      <tr>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;"><strong>Lineage</strong></td>
+        <td style="padding: 0.4em 0.8em; border-right: 1px solid #ddd;">Carson Gross, 2020</td>
+        <td style="padding: 0.4em 0.8em;">Star Federation, 2023</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size: 0.7em; margin-top: 1.5em; font-style: italic;">
+    htmx + Alpine &asymp; Datastar — with SSE first.
+  </p>
+  <p style="font-size: 0.6em; margin-top: 1.5em; color: #666;">
+    Further reading: <em>Hypermedia Systems</em> — Gross, Stepinski &amp; Aksimsek (2024) ·
+    <a href="https://hypermedia.systems" target="_blank" rel="noopener">hypermedia.systems</a>
+  </p>
+</section>
+
+<section>
+  <h2>Demo</h2>
+  <p> <a href="https://hamalainen.dev" target="_blank" rel="noopener">hamalainen.dev</a> </p>
+</section>
+
+<section>
+  <h2>Demo: A or B</h2>
+  <p> <a href="https://aorb.lol" target="_blank" rel="noopener">aorb.lol</a> </p>
+</section>
+
+<section>
+  <h2>A or B: the state</h2>
+  <pre><code class="language-haskell" data-trim data-src="examples/aorb-state.hs"></code></pre>
+</section>
+
+<section>
+  <h2>A or B: the bootstrap</h2>
+  <pre><code class="language-html" data-trim data-src="examples/aorb-bootstrap.html" style="font-size: 0.8em;"></code></pre>
+  <p style="font-size: 0.7em;">The page is one empty div. The server morphs into it.</p>
+</section>
+
+<section>
+  <h2>A or B: the loop</h2>
+  <pre><code class="language-haskell" data-trim data-src="examples/aorb-loop.hs" style="font-size: 0.8em;"></code></pre>
+</section>
+
+<section>
+  <h2>A or B: a mash</h2>
+  <pre><code class="language-html" data-trim data-src="examples/aorb-mash.html" style="font-size: 0.8em;"></code></pre>
+  <pre><code class="language-haskell" data-trim data-src="examples/aorb-handler.hs" style="font-size: 0.8em;"></code></pre>
+  <p style="font-size: 0.7em;">single click → one TVar mutation → every player's loop wakes and re-renders</p>
+</section>
+
+<section>
+  <h2>The button is server-rendered</h2>
+  <pre><code class="language-haskell" data-trim data-src="examples/aorb-render.hs" style="font-size: 0.8em;"></code></pre>
+  <p style="font-size: 0.7em;">No client templates; HTML on each player's screen is a string built by the backend.</p>
+</section>
+
+<section>
+  <h2>This is fun!</h2>
+
+  <ul style="font-size: 0.7em;">
+    <li>State on the backend, where it should be.</li>
+    <li>Frontend is declarative.</li>
+    <li>No building the front end (webpack etc).</li>
+    <li>No duplication, e.g. Elm/Go or Typescript/Haskell. </li>
+  </ul>
+
+</section>
+
+<section>
+  <h2>How to get started</h2>
+  <ul style="font-size: 0.75em;">
+    <li>Read the guide &amp; docs at <a href="https://data-star.dev" target="_blank" rel="noopener">data-star.dev</a></li>
+    <li>Pick an SDK — or write your own 🙂</li>
+    <li>Delaney's upcoming projects: <em>Stellar CSS</em> and <em>Rocket Web Components</em></li>
+  </ul>
+  <img src="Episode_64_-_Delaney_Gillilan_-_Code_and_the_Coding_Coders_who_Code_it_-_Apple_Podcasts.png"
+       alt="Episode 64 - Delaney Gillilan - Code and the Coding Coders who Code it"
+       class="r-stretch">
+</section>
+
+<section>
+  <h2>Thanks!</h2>
+  <p style="font-size: 1em; margin: 0.3em 0;">
+    <a href="https://carlo-hamalainen.net" target="_blank" rel="noopener">carlo-hamalainen.net</a>
+  </p>
+  <p style="font-size: 1em; margin: 0.3em 0;">
+    <a href="https://hamalainen.dev" target="_blank" rel="noopener">hamalainen.dev</a>
+  </p>
+  <p style="font-size: 1.4em; margin-top: 2em;">Questions?</p>
+</section>
+
+<!-- <section>
+  <h2>sample slide with haskell </h2>
+  <pre><code class="language-haskell" data-trim data-noescape style="font-size:0.8em">
+page :: User -> Html ()
+page user = html_ $ do
+  head_ $ do
+    title_ "Dashboard"
+    link_ [rel_ "stylesheet", href_ "/style.css"]
+  body_ $ do
+    h1_ "Welcome"
+    p_ $ "Hello, " <> toHtml (userName user)
+    ul_ $
+      forM_ (userRoles user) $ \r ->
+        li_ (toHtml r)
+  </code></pre>
+</section> -->
+
+</div>
+</div>
+
+<script type="module"> import 'https://cdn.jsdelivr.net/gh/starfederation/datastar@v1.0.1/bundles/datastar.js' </script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/markdown/markdown.js"></script>
+<script>
+async function loadExternalCode() {
+  const blocks = document.querySelectorAll('code[data-src]');
+  await Promise.all([...blocks].map(async el => {
+    const res = await fetch(el.dataset.src);
+    el.textContent = await res.text();
+  }));
+}
+
+loadExternalCode().then(() => {
+  Reveal.initialize({
+    hash: true,
+    slideNumber: true,
+    transition: 'slide',
+    plugins: [ RevealHighlight, RevealMarkdown ],
+  });
+});
+</script>
+</body>
+</html>
