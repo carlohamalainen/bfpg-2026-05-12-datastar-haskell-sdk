@@ -1,0 +1,76 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.#*
+\#*\#
+.netrwhist
+*.sublime-workspace
+*.sublime-project
+
+# Direnv / env
+.envrc
+.env
+.env.*
+
+# Logs / temp
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# Haskell build artifacts
+dist/
+dist-*/
+dist-newstyle/
+cabal-dev/
+.cabal-sandbox/
+cabal.sandbox.config
+cabal.project.local
+cabal.project.local~
+.stack-work/
+.ghc.environment.*
+.hpc/
+.hsenv/
+.HTF/
+
+# Haskell intermediate / object files
+*.o
+*.hi
+*.hie
+*.chi
+*.chs.h
+*.dyn_o
+*.dyn_hi
+*.prof
+*.aux
+*.hp
+*.eventlog
+
+# HLS / Haskell tooling
+.hls/
+hie.yaml.local
+
+# Project-specific build output
+aorb-game-hs/static-build/
+
+# Jujutsu (keep .jj out of git)
+.jj/
+
+# Ansible
+*.retry
+
+# Node (in case examples/tooling pull this in)
+node_modules/
